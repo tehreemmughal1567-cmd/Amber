@@ -1,1 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Surprise 🎀</title>
 
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Georgia,serif;
+background:#f8e5e1;
+color:#89565e;
+text-align:center;
+}
+.page{
+min-height:100vh;
+padding:25px 15px;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+.card{
+width:100%;
+max-width:900px;
+background:#fff6f2;
+border-radius:25px;
+padding:30px 20px;
+box-shadow:0 10px 30px #d99aa540;
+}
+h1{
+font-size:clamp(40px,10vw,75px);
+color:#b96f79;
+margin:15px 0;
+}
+h2{
+color:#b96f79;
+font-size:35px;
+}
+button{
+background:#d98d9d;
+color:white;
+border:none;
+padding:13px 25px;
+border-radius:30px;
+font-size:17px;
+cursor:pointer;
+margin:8px;
+}
+input{
+padding:15px;
+border-radius:15px;
+border:1px solid #d99aa5;
+background:#fffaf7;
+text-align:center;
+font-size:18px;
+}
+.photo{
+width:100%;
+max-width:300px;
+height:350px;
+object-fit:cover;
+border:12px solid white;
+box-shadow:0 8px 20px #b96f7930;
+transform:rotate(-3deg);
+}
+.flowers{
+font-size:45px;
+}
+.hidden{display:none!important}
+.letter{
+font-size:19px;
+line-height:1.9;
+white-space:pre-line;
+}
+.balloon{
+position:fixed;
+bottom:-100px;
+font-size:45px;
+animation:up 6s linear forwards;
+pointer-events:none;
+}
+@keyframes up{
+to{transform:translateY(-120vh) rotate(20deg);opacity:0}
+}
+.game{
+background:#fff0f0;
+border:1px solid #edc9cb;
+border-radius:20px;
+padding:20px;
+margin:15px 0;
+}
+.heart{
+font-size:35px;
+cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PASSWORD PAGE -->
+
+<section class="page" id="start">
+<div class="card">
+
+<div class="flowers">🌸 🌷 🌸</div>
+
+<h2>A Little Surprise For You 🎀</h2>
+
+<img id="photo" class="photo hidden">
+
+<div id="placeholder">
+<div style="font-size:70px">📸</div>
+<p>Add your birthday girl's photo</p>
+</div>
+
+<br>
+
+<label>
+Add her photo 💗
+<input type="file" accept="image/*"
+onchange="addPhoto(event)">
+</label>
+
+<h1>Happy Birthday!</h1>
+
+<p>Only the birthday girl can enter 💌</p>
+
+<input id="pass" type="password"
+placeholder="Enter secret password">
+
+<br>
+
+<button onclick="unlock()">
+Unlock My Surprise 💗
+</button>
+
+<p id="error"></p>
+
+<p>Hint: Four little zeros ✨</p>
+
+</div>
+</section>
+
+<!-- BIRTHDAY PAGE -->
+
+<section class="page hidden" id="birthday">
+<div class="card">
+
+<div style="font-size:60px">🎂🎈💗🎈</div>
+
+<h1>HAPPY<br>BIRTHDAY!</h1>
+
+<h2>My Beautiful Sister 🎀</h2>
+
+<p style="font-size:22px">
+Today is all about YOU! 🌸
+</p>
+
+<button onclick="document.getElementById('letter').scrollIntoView({behavior:'smooth'})">
+Open Your Letter 💌
+</button>
+
+</div>
+</section>
+
+<!-- EMOTIONAL LETTER -->
+
+<section class="page hidden" id="letter">
+<div class="card">
+
+<div class="flowers">🌷💗🌷</div>
+
+<h2>To My Beautiful Sister</h2>
+
+<div class="letter">
+
+Happy Birthday, my sweetest sister! 🎀
+
+You are so much more than a sister to me.
+You are a piece of my heart, my comfort,
+my partner in silly moments,
+and one of the most precious gifts of my life.
+
+I hope your life is always filled with happiness,
+beautiful surprises, endless love,
+and every dream your heart wishes for.
+
+Thank you for being YOU.
+For your laughter, your warmth,
+your little dramas,
+and all the beautiful memories we share.
+
+No matter how much we grow,
+you will always have a special place in my heart.
+
+I love you more than words can ever explain.
+
+Keep smiling.
+Keep shining.
+And never forget how deeply you are loved.
+
+Happy Birthday, my forever favorite person! 💗
+
+</div>
+
+<div class="flowers">🌸💌🌸</div>
+
+<h2>Just Keep Scrolling ↓</h2>
+
+</div>
+</section>
+
+<!-- GAMES -->
+
+<section class="page hidden" id="games">
+<div class="card">
+
+<h1>Birthday Games 🎮</h1>
+
+<p>Let's have some fun, Birthday Girl! 💗</p>
+
+<!-- GAME 1 -->
+
+<div class="game">
+
+<h2>Game 1: Catch the Love 💗</h2>
+
+<p>Tap all the hearts!</p>
+
+<div id="hearts">
+<span class="heart" onclick="heart(this)">💗</span>
+<span class="heart" onclick="heart(this)">💖</span>
+<span class="heart" onclick="heart(this)">💕</span>
+<span class="heart" onclick="heart(this)">💘</span>
+<span class="heart" onclick="heart(this)">💝</span>
+</div>
+
+<p id="heartmsg">Hearts collected: 0</p>
+
+</div>
+
+<!-- GAME 2 -->
+
+<div class="game">
+
+<h2>Game 2: Pop the Balloons 🎈</h2>
+
+<p>Pop all the balloons!</p>
+
+<div id="balloons">
+<span class="heart" onclick="pop(this)">🎈</span>
+<span class="heart" onclick="pop(this)">🎈</span>
+<span class="heart" onclick="pop(this)">🎈</span>
+<span class="heart" onclick="pop(this)">🎈</span>
+<span class="heart" onclick="pop(this)">🎈</span>
+</div>
+
+<p id="popmsg">Balloons left: 5</p>
+
+</div>
+
+<!-- GAME 3 -->
+
+<div class="game">
+
+<h2>Game 3: Drama Queen 👑</h2>
+
+<p>What is your official birthday title?</p>
+
+<button onclick="quiz(false)">Sleepy Potato 🥔</button>
+
+<button onclick="quiz(true)">Drama Queen 👑</button>
+
+<button onclick="quiz(false)">Tiny Tornado 🌪️</button>
+
+<p id="quizmsg"></p>
+
+</div>
+
+<!-- GAME 4 -->
+
+<div class="game">
+
+<h2>Game 4: Birthday Memory 💝</h2>
+
+<p>Choose your favorite birthday color!</p>
+
+<button onclick="color('Pink')">Pink 🎀</button>
+
+<button onclick="color('Rose')">Rose 🌹</button>
+
+<button onclick="color('Purple')">Purple 💜</button>
+
+<p id="colormsg"></p>
+
+</div>
+
+<h1>💗</h1>
+
+<h2>One Last Thing...</h2>
+
+<p class="letter">
+
+No game, no gift,
+and no birthday page
+could ever show how much you mean to me.
+
+I am so lucky to call you my sister.
+
+Here's to more laughter,
+more memories,
+and more reasons to celebrate YOU.
+
+I LOVE YOU FOREVER! 💗
+
+</p>
+
+<button onclick="window.scrollTo({top:0,behavior:'smooth'})">
+Back To The Top ↑
+</button>
+
+</div>
+</section>
+
+<script>
+
+function addPhoto(event){
+const file=event.target.files[0];
+if(file){
+const img=document.getElementById("photo");
+img.src=URL.createObjectURL(file);
+img.classList.remove("hidden");
+document.getElementById("placeholder").classList.add("hidden");
+}
+}
+
+function unlock(){
+
+if(document.getElementById("pass").value==="0000"){
+
+document.getElementById("start").classList.add("hidden");
+
+document.getElementById("birthday").classList.remove("hidden");
+
+document.getElementById("letter").classList.remove("hidden");
+
+document.getElementById("games").classList.remove("hidden");
+
+balloonAnimation();
+
+}else{
+
+document.getElementById("error").innerHTML=
+"Oops! Try four zeros: 0000 💗";
+
+}
+
+}
+
+function balloonAnimation(){
+
+const colors=["🎈","💗","🎀","💕","🌸"];
+
+for(let i=0;i<35;i++){
+
+let b=document.createElement("div");
+
+b.className="balloon";
+
+b.innerHTML=colors[Math.floor(Math.random()*colors.length)];
+
+b.style.left=Math.random()*100+"vw";
+
+b.style.animationDelay=Math.random()*2+"s";
+
+document.body.appendChild(b);
+
+setTimeout(()=>b.remove(),8000);
+
+}
+
+}
+
+let hearts=0;
+
+function heart(el){
+
+el.style.visibility="hidden";
+
+hearts++;
+
+document.getElementById("heartmsg").innerHTML=
+"Hearts collected: "+hearts+
+(hearts===5?" — You are loved! 💗":"");
+
+}
+
+let balloons=0;
+
+function pop(el){
+
+el.style.visibility="hidden";
+
+balloons++;
+
+document.getElementById("popmsg").innerHTML=
+"Balloons popped: "+balloons+
+(balloons===5?" — You deserve all the happiness! 🎂":"");
+
+}
+
+function quiz(correct){
+
+document.getElementById("quizmsg").innerHTML=
+
+correct?
+"Correct! You are our Drama Queen! 👑💗":
+"Wrong! We all know you are the Drama Queen! 😂";
+
+}
+
+function color(c){
+
+document.getElementById("colormsg").innerHTML=
+"Beautiful choice! "+c+" looks perfect on you! 🎀";
+
+}
+
+</script>
+
+</body>
+</html>
